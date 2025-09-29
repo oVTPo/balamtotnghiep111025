@@ -1,0 +1,56 @@
+@font-face {
+  font-family: 'UTM-Cookies'; /* đặt tên tuỳ ý */
+  src: url('./assets/fonts/UTM-Cookies.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-dvnbony;
+  }
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateY(0) scale(0.2);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-200px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.firework {
+  position: absolute;
+  bottom: 0;
+  width: 6px;
+  height: 6px;
+  background: yellow;
+  border-radius: 50%;
+  animation: shoot 1.5s ease-out infinite;
+}
+.firework:nth-child(2) {
+  left: 30%;
+  animation-delay: 0.3s;
+}
+.firework:nth-child(3) {
+  left: 60%;
+  animation-delay: 0.6s;
+}
+
+@keyframes bounce-small {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.animate-bounce-small {
+  animation: bounce-small 1s infinite;
+}
